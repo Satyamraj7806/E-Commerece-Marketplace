@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ShopHub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/products.css">
+    <link rel="stylesheet" href="/static/chatbot.css">
+    <script src="/static/script.js"></script>
+    <script src="/static/chatbot-widget.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🛒 ShopHub</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./products.html" class="nav-link">Products</a>
+                <a href="./cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+                <a href="./orders.html" id="ordersLink" class="nav-link" style="display:none;">Orders</a>
+                <div id="authButtons">
+                    <button onclick="showLogin()" class="btn-outline">Login</button>
+                    <button onclick="showRegister()" class="btn-primary">Register</button>
+                </div>
+                <div id="userInfo" style="display:none;">
+                    <span id="userName" style="font-weight: 600;"></span>
+                    <button onclick="logout()" class="btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Products</h1>
+            <p>Browse our extensive collection of quality products</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" style="padding: 40px 0;">
+        <div class="products-layout">
+            <!-- Sidebar Filter -->
+            <aside class="products-sidebar">
+                <div class="filter-card">
+                    <h3>Search</h3>
+                    <input type="text" id="searchInput" placeholder="Search products..." onchange="searchProducts()">
+                </div>
+
+                <div class="filter-card">
+                    <h3>Category</h3>
+                    <select id="categorySelect" onchange="searchProducts()">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Books">Books</option>
+                        <option value="Home">Home & Garden</option>
+                        <option value="Sports">Sports & Outdoors</option>
+                    </select>
+                </div>
+
+                <div class="filter-card">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" onclick="loadProducts(); return false;">All Products</a></li>
+                        <li><a href="#" onclick="loadProducts('', 'Electronics'); return false;">Electronics</a></li>
+                        <li><a href="#" onclick="loadProducts('', 'Clothing'); return false;">Clothing</a></li>
+                        <li><a href="#" onclick="loadProducts('', 'Books'); return false;">Books</a></li>
+                        <li><a href="#" onclick="loadProducts('', 'Home'); return false;">Home & Garden</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Products Grid -->
+            <main class="products-main">
+                <div id="productsGrid" class="products-grid"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2>Create Your Account</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Minimum 6 characters" required>
+                </div>
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="regRole">Role</label>
+                    <select id="regRole" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="CUSTOMER">Customer</option>
+                        <option value="SELLER">Seller</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-block">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--primary-color); color: white; padding: 30px; margin-top: 50px; text-align: center;">
+        <p>&copy; 2026 ShopHub. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+/* ============================================
+   CART PAGE STYLES
+   ============================================ */
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* ============================================
+   CART LAYOUT
+   ============================================ */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.cart-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+/* ============================================
+   CART ITEMS
+   ============================================ */
+
+.cart-items {
+    padding: 20px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto auto;
+    gap: 15px;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background: var(--light-bg);
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background: white;
+    border-color: var(--primary-color);
+}
+
+.cart-item:last-child {
+    margin-bottom: 0;
+}
+
+.cart-item div:first-child {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.cart-item input[type="number"] {
+    padding: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.summary-row.total {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.summary-row span:last-child {
+    font-weight: 600;
+}
+
+/* ============================================
+   CHECKOUT FORM
+   ============================================ */
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+}
+
+/* ============================================
+   EMPTY CART
+   ============================================ */
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.empty-cart p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cart-sidebar {
+        position: static;
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item {
+        grid-template-columns: 1fr auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .page-header p {
+        font-size: 16px;
+    }
+
+    .cart-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cart-item div:nth-child(n+2) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cart-item button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .page-header {
+        padding: 40px 20px;
+        margin-bottom: 20px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .summary-row {
+        padding: 8px 0;
+        font-size: 14px;
+    }
+
+    .summary-row.total {
+        font-size: 16px;
+    }
+
+    .cart-item {
+        padding: 10px;
+        font-size: 13px;
+    }
+}

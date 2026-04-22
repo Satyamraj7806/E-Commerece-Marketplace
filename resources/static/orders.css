@@ -1,0 +1,257 @@
+/* ============================================
+   ORDERS PAGE STYLES
+   ============================================ */
+
+.page-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-header p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* ============================================
+   ORDERS CONTAINER
+   ============================================ */
+
+.orders-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.order-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--primary-color);
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+}
+
+.order-header {
+    background: linear-gradient(135deg, var(--light-bg), white);
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.order-header h3 {
+    color: var(--primary-color);
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+.order-status.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.order-status.completed {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.order-status.shipped {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.order-status.cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.order-content {
+    padding: 20px;
+}
+
+.order-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+.order-detail:last-child {
+    border-bottom: none;
+}
+
+.order-detail label {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.order-detail span {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.order-total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+.order-total label {
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.order-total span {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.order-actions {
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+}
+
+.order-actions button {
+    flex: 1;
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+/* ============================================
+   EMPTY ORDERS
+   ============================================ */
+
+.empty-orders {
+    text-align: center;
+    padding: 60px 20px;
+    background: var(--light-bg);
+    border-radius: 8px;
+    margin-bottom: 50px;
+}
+
+.empty-orders p {
+    font-size: 18px;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .orders-container {
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 32px;
+    }
+
+    .page-header p {
+        font-size: 16px;
+    }
+
+    .orders-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .order-detail {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .order-detail span {
+        margin-top: 5px;
+    }
+
+    .order-actions {
+        flex-direction: column;
+    }
+
+    .order-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .page-header {
+        padding: 40px 20px;
+        margin-bottom: 20px;
+    }
+
+    .orders-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .order-header {
+        padding: 15px;
+    }
+
+    .order-content {
+        padding: 15px;
+    }
+
+    .order-detail {
+        padding: 8px 0;
+        font-size: 13px;
+    }
+
+    .order-total {
+        font-size: 15px;
+    }
+
+    .order-total span {
+        font-size: 18px;
+    }
+
+    .order-actions {
+        padding: 12px 15px;
+    }
+
+    .order-actions button {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+}

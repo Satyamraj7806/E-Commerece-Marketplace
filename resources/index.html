@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub - Professional E-Commerce Marketplace</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/chatbot.css">
+    <script src="/static/script.js"></script>
+    <script src="/static/chatbot-widget.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🛒 ShopHub</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./products.html" class="nav-link">Products</a>
+                <a href="./cart.html" class="nav-link">Cart <span id="cartCount" class="badge">0</span></a>
+                <a href="./orders.html" id="ordersLink" class="nav-link" style="display:none;">Orders</a>
+                <div id="authButtons">
+                    <button onclick="showLogin()" class="btn-outline">Login</button>
+                    <button onclick="showRegister()" class="btn-primary">Register</button>
+                </div>
+                <div id="userInfo" style="display:none;">
+                    <span id="userName" style="font-weight: 600;"></span>
+                    <button onclick="logout()" class="btn-danger">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>Welcome to ShopHub</h2>
+            <p>Your Trusted Online Marketplace</p>
+            <button onclick="goToProducts()" class="btn-primary btn-lg">Shop Now</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container" style="padding-top: 30px;">
+        
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeLogin()">&times;</span>
+                <h2>Login to Your Account</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Login</button>
+                </form>
+                <p style="text-align:center; margin-top:20px;">
+                    Don't have an account? <a href="#" onclick="switchToRegister()" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Register</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div id="registerModal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeRegister()">&times;</span>
+                <h2>Create Your Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimum 6 characters" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regFullName">Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">Role</label>
+                        <select id="regRole" required>
+                            <option value="">-- Select Role --</option>
+                            <option value="CUSTOMER">Customer</option>
+                            <option value="SELLER">Seller</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">Phone (Optional)</label>
+                        <input type="tel" id="regPhone" placeholder="+91 XXXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="regAddress">Address (Optional)</label>
+                        <input type="text" id="regAddress" placeholder="Enter your address">
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section style="margin: 50px 0;">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--primary-color);">Why Choose ShopHub?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/fastdelivery.png" width="150px", height="100px", alt="Fast Delivery"></div>
+                    <h3 style="color: var(--primary-color);">Fast Delivery</h3>
+                    <p>Quick and reliable shipping to your doorstep within 2-5 business days.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/secure.png" width="150px", height="100px", alt="Secure Payment"></div>
+                    <h3 style="color: var(--primary-color);">Secure Payment</h3>
+                    <p>Your payment information is protected with industry-leading security.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/quality.png" width="150px", height="100px", alt="Quality Products"></div>
+                    <h3 style="color: var(--primary-color);">Quality Products</h3>
+                    <p>Curated selection of high-quality products from verified sellers.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/support.png" width="150px", height="100px", alt="24/7 Support"></div>
+                    <h3 style="color: var(--primary-color);">24/7 Support</h3>
+                    <p>Our customer support team is always ready to help you.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/return.png" width="150px", height="100px", alt="Easy Returns"></div>
+                    <h3 style="color: var(--primary-color);">Easy Returns</h3>
+                    <p>30-day return policy with hassle-free returns and refunds.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size: 40px; margin-bottom: 15px;"><img src="./elements/deals.png" width="150px", height="100px", alt="Great Deals"></div>
+                    <h3 style="color: var(--primary-color);">Great Deals</h3>
+                    <p>Regular discounts and special offers on your favorite products.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Products Section -->
+        <section style="margin: 50px 0;">
+            <h2 style="margin-bottom: 30px; color: var(--primary-color);">Featured Products</h2>
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--primary-color); color: white; padding: 30px; margin-top: 50px; text-align: center;">
+        <p>&copy; 2026 ShopHub. All rights reserved.</p>
+        <p style="font-size: 12px; margin-top: 10px; opacity: 0.8;">Your trusted online marketplace for quality products</p>
+    </footer>
+
+</body>
+</html>
